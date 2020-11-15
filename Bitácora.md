@@ -17,7 +17,7 @@ Además, se implemento un modelo para detectar la colisión del vehículo. En di
 
 Se comenzó a programar la simulación del vehículo utilizando el lenguaje python.
 
-[Carpeta donde se encuentran los archivos](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/simulacion)
+[Carpeta donde se encuentran los archivos](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask/app/models/simulacion)
 
 5/11/2020 - 7/11/2020
 
@@ -70,3 +70,16 @@ Pese a estos errores logramos montar el servidor. Dejamos una captura de la estr
 ![home_pagina](https://cdn.discordapp.com/attachments/760249248955760644/777322099655049216/04.png)
 
 [Carpeta donde se encuentran los archivos](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask)
+
+14/11/2020
+
+# Conexión de la simulación con el servidor flask
+
+Se realizó la conexión entre la simulación y el servidor flask. Esta conexión consiste en poder desde la interfaz de la página web poder mandar la orden al vehículo simulado de ir hacia arriba, abajo, derecha e izquierda, mientras la simulación muestra la velocidad de los servomotores, si el parachoque colisionó y la posición de vehículo constantemente utilizando los hilos. 
+
+Un problema que surgió, es que una vez se le da la orden al vehículo, la página no actualiza constantemente los datos pertenecientes al vehículo (como la posición, el estado del parachoque y la velocidad de los servomotores) ya que debería realizar un pooling del estado del vehículo. Como solución provisoria se resolvió actualizar la página de manera manual, para ver los cambios reflejados.
+
+Se puede ver en la siguiente captura, la interfaz realizada:
+![interfaz](https://cdn.discordapp.com/attachments/760249248955760644/777327981105512468/04.png)
+
+[Se cambió la ruta de la carpeta de simulación](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask/app/models/simulacion)
