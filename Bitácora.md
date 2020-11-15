@@ -21,9 +21,6 @@ Se comenzó a programar la simulación del vehículo utilizando el lenguaje pyth
 
 # Servidor flask
 
-    vehicle = get_vehicle()
-    vehicle.run()from app.helpers.vehicle import get_vehicle
-
 Para montar el servidor flask los pasos que seguimos fueron los siguientes:
 
 1. Instalamos python.
@@ -67,9 +64,7 @@ Problemas que surgieron en el proceso de montar el servidor:
 ![basededatosorm](https://cdn.discordapp.com/attachments/760249248955760644/773899897996181534/unknown.png)
 
 Pese a estos errores logramos montar el servidor. Dejamos una captura de la estructura del proyecto (que anteriormente se mencionó y del home de la página web):
-
 ![visualstudio](https://cdn.discordapp.com/attachments/760249248955760644/777320780023332874/03.png)
-
 ![home_pagina](https://cdn.discordapp.com/attachments/760249248955760644/777322099655049216/04.png)
 
 [Carpeta donde se encuentran los archivos](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask)
