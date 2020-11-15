@@ -18,6 +18,7 @@ Además, se implemento un modelo para detectar la colisión del vehículo. En di
 Se comenzó a programar la simulación del vehículo utilizando el lenguaje python.
 
 [Carpeta donde se encuentran los archivos](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/simulacion)
+
 5/11/2020 - 7/11/2020
 
 # Servidor flask
