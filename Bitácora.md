@@ -83,3 +83,192 @@ Se puede ver en la siguiente captura, la interfaz realizada:
 ![interfaz](https://cdn.discordapp.com/attachments/760249248955760644/777327981105512468/04.png)
 
 [Se cambió la ruta de la carpeta de simulación](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask/app/models/simulacion)
+
+26/11/2020
+
+Para facilitar el refrescado de la información en la página y reducir la cantidad de código javascript se opto por utilizar el micro-framework VueJS.
+
+Desde la página oficial se describe como _"Vue es un micro framework progresivo para construir interfaces de usuario. A diferencia de otros frameworks monolíticos, Vue está diseñado desde cero para ser utilizado incrementalmente. La librería central está enfocada solo en la capa de visualización, y es fácil de utilizar e integrar con otras librerías o proyectos existentes."_
+
+Por lo tanto dividimos la aplicación en un cliente que utilizara Vue (incorporando en un archivo html el cdn de Vue) y un servidor que utilizara Flask. 
+
+## Servidor
+
+El servidor se encargara de brindar una API por la cual el cliente podrá controlar y acceder a los datos actuales del vehículo. 
+A continuación detallamos la definición de la API realizada en Flask.
+
+## Defición de API
+
+### Status del vehiculo
+
+**Ruta:** `/api/vehicle/status`
+
+**Metodo:** `GET`
+
+**Argumentos:**
+
+- N/A
+
+**Ejemplo exitoso:**
+
+```json
+{
+  "data": {
+    "bumper_status": false,
+    "datetime": "02/12/2020-18:25:38",
+    "position_x": 10,
+    "position_y": 10,
+    "speed": 0,
+    "speed_motor_1": 0,
+    "speed_motor_2": 0
+  }
+}
+```
+
+### Historial de hasta los ultimos 15 valores
+
+_Aclaraciones:
+Muestra hasta los ultimos 15 valores guardados en la base de datos._
+
+**Ruta:** `/api/vehicle/historical`
+
+**Metodo:** `GET`
+
+**Argumentos:**
+
+- N/A
+
+**Ejemplo exitoso:**
+
+```json
+{
+  "data": [
+    {
+      "bumper_status": false,
+      "created_at": "02/12/2020-18:29:36",
+      "motor_1": 0,
+      "motor_2": 0,
+      "speed": 0,
+      "version": 49
+    },
+    {
+      "bumper_status": false,
+      "created_at": "02/12/2020-18:29:35",
+      "motor_1": 0,
+      "motor_2": 0,
+      "speed": 0,
+      "version": 49
+    },
+    {
+      "bumper_status": false,
+      "created_at": "02/12/2020-18:29:34",
+      "motor_1": 0,
+      "motor_2": 0,
+      "speed": 0,
+      "version": 49
+    }
+  ]
+}
+```
+
+### Historial completo
+
+**Ruta:** `/api/vehicle/export`
+
+**Metodo:** `GET`
+
+**Argumentos:**
+
+- N/A
+
+**Ejemplo exitoso:**
+
+```json
+{
+  "data": [
+    {
+      "bumper_status": false,
+      "created_at": "02/12/2020-18:29:36",
+      "motor_1": 0,
+      "motor_2": 0,
+      "speed": 0,
+      "version": 49
+    },
+    {
+      "bumper_status": false,
+      "created_at": "02/12/2020-18:29:35",
+      "motor_1": 0,
+      "motor_2": 0,
+      "speed": 0,
+      "version": 49
+    },
+    {
+      "bumper_status": false,
+      "created_at": "02/12/2020-18:29:34",
+      "motor_1": 0,
+      "motor_2": 0,
+      "speed": 0,
+      "version": 49
+    }
+  ]
+}
+```
+
+### Control del vehiculo
+
+**Ruta:** `/api/vehicle/control/<int:code>`
+
+**Metodo:** `POST`
+
+**Argumentos:**
+
+- `codigo*`
+
+_Aclaraciones: El codigo representa la acción a realizar sobre el vehiculo, a continuación se ve el listado:_
+
+- 0 es STOP.
+- 1 es ARRIBA.
+- 2 es ABAJO.
+- 3 es DERECHA.
+- 4 es IZQUIERDA.
+
+**Codigos de error:**
+
+- 400 Bad Request
+
+**Ejemplo exitoso:**
+
+Cuerpo de la respuesta
+
+```json
+{ "data": "success stop" }
+```
+---
+
+Se incorporo en la página principal del servidor esta misma definición de API, para que cualquier persona que quiera utilizarla pueda saber como.
+
+#### Hilo que almacena el estado del vehículo en la base de datos
+Se agrego que la aplicación Flask, cree un  hilo para almacenar el estado del vehículo cada un segundo en la base de datos y cada vez que se abre la aplicación se incrementa en uno la versión.  
+
+Problemas que surgieron del lado del servidor:
+- El hilo que guardaba el estado del vehículo se ejecutaba dos veces, haciendo que se guarde en un mismo instante de tiempo el registro dos veces. Como solución se encontró ejecutar la aplicación en modo producción, ya que en modo desarrollo ejecuta un hilo adicional que es una replica del  hilo principal. 
+
+
+## Cliente
+Por el lado del cliente, se pudo lograr que se actualicen los valores cada un segundo y se agrego la tabla con los últimos 15 valores del estado del vehículo (esta se obtiene consultado la API).
+
+Se puede ver a continuación como se ve el cliente:
+
+![captura](https://cdn.discordapp.com/attachments/760249248955760644/783830796410552350/04b.png)
+
+Problemas que surgieron del lado del cliente:
+- Al querer acceder a la API desde el cliente surgió un error de CORS que nos bloqueaba el acceso a la API. Citando wikipedia "CORS (Intercambio de recursos de origen cruzado) es  un mecanismo que permite que se puedan solicitar recursos restringidos en una página web desde un dominio diferente del dominio que sirvió el primer recurso" por lo tanto como solución instalamos en el servidor el modulo Flask-Cors el cual configura la aplicación para poder ser accedida .
+
+
+Enlaces a los archivos fuentes:
+
+Los archivos fuentes del cliente se pueden encontrar [aquí](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/cliente).
+
+Los archivos fuentes del servidor se pueden encontrar [aquí](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask).
+
+Los archivos fuentes de la simulación se pueden encontrar [aquí](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask/app/models/simulacion).
