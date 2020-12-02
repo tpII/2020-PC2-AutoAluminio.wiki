@@ -1,4 +1,4 @@
-11/10/2020
+__*11/10/2020*__
 # Modelos papel aluminio y servos
 
 Se implementaron dos modelos:
@@ -11,7 +11,7 @@ Se presenta el modelo de los servos 360, en el cual se puede observar el funcion
 
 Además, se implemento un modelo para detectar la colisión del vehículo. En dicho modelo se utiliza el papel aluminio como un switch o pulsador. Al producir contacto se detecta un nivel bajo, por lo que el sistema deberá responder a dicho evento.
 
-22/10/2020
+__*22/10/2020*__
 
 # Simulación
 
@@ -19,7 +19,7 @@ Se comenzó a programar la simulación del vehículo utilizando el lenguaje pyth
 
 [Carpeta donde se encuentran los archivos](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask/app/models/simulacion)
 
-5/11/2020 - 7/11/2020
+__*5/11/2020 - 7/11/2020*__
 
 # Servidor flask
 
@@ -71,7 +71,7 @@ Pese a estos errores logramos montar el servidor. Dejamos una captura de la estr
 
 [Carpeta donde se encuentran los archivos](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask)
 
-14/11/2020
+__*14/11/2020*__
 
 # Conexión de la simulación con el servidor flask
 
@@ -84,7 +84,7 @@ Se puede ver en la siguiente captura, la interfaz realizada:
 
 [Se cambió la ruta de la carpeta de simulación](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask/app/models/simulacion)
 
-26/11/2020
+__*26/11/2020*__
 
 Para facilitar el refrescado de la información en la página y reducir la cantidad de código javascript se opto por utilizar el micro-framework VueJS.
 
@@ -262,7 +262,7 @@ Se puede ver a continuación como se ve el cliente:
 ![captura](https://cdn.discordapp.com/attachments/760249248955760644/783830796410552350/04b.png)
 
 Problemas que surgieron del lado del cliente:
-- Al querer acceder a la API desde el cliente surgió un error de CORS que nos bloqueaba el acceso a la API. Citando wikipedia "CORS (Intercambio de recursos de origen cruzado) es  un mecanismo que permite que se puedan solicitar recursos restringidos en una página web desde un dominio diferente del dominio que sirvió el primer recurso" por lo tanto como solución instalamos en el servidor el modulo Flask-Cors el cual configura la aplicación para poder ser accedida .
+- Al querer acceder a la API desde el cliente surgió un error de CORS que nos bloqueaba el acceso a la API. Citando wikipedia "_CORS (Intercambio de recursos de origen cruzado) es  un mecanismo que permite que se puedan solicitar recursos restringidos en una página web desde un dominio diferente del dominio que sirvió el primer recurso_" por lo tanto como solución instalamos en el servidor el modulo Flask-Cors el cual configura la aplicación para poder ser accedida .
 
 
 Enlaces a los archivos fuentes:
