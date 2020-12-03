@@ -283,3 +283,13 @@ Los archivos fuentes del cliente se pueden encontrar [aquí](https://github.com/
 Los archivos fuentes del servidor se pueden encontrar [aquí](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask).
 
 Los archivos fuentes de la simulación se pueden encontrar [aquí](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask/app/models/simulacion).
+
+__*2/12/2020*__
+
+## Funcionalidad exportar Excel
+Se agrego la nueva funcionalidad a la API, la cual permite exportar el historial completo de los recorridos realizados por el vehículo.
+El usuario deberá agregar el nombre del archivo antes de realizar la descarga.
+
+En la siguiente captura se observa la ventana 'Guardar como', la cual se visualiza luego de apretar el boton 'Exportar a Excel'.
+
+![captura](https://cdn.discordapp.com/attachments/760249248955760644/784124779418091560/CapturaExcel.JPG)
