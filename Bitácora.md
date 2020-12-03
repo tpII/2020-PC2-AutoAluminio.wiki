@@ -84,6 +84,17 @@ Se puede ver en la siguiente captura, la interfaz realizada:
 
 [Se cambió la ruta de la carpeta de simulación](https://github.com/tpII/2020-PC2-AutoAluminio/tree/master/flask/app/models/simulacion)
 
+__*17/11/2020*__
+
+## Simulación en Tinkercad
+Se realizo la simulación del vehículo dentro del entorno de Tinkercad.
+La simulación permite observar el funcionamiento de los motores dc mediante el uso de un puente H (L293D).
+Por otro lado la representación del papel aluminio se realizo por medio de un pulsador, como se menciono en el modelado inicial.
+
+Se puede observar en la siguiente imagen el esquema de la simulación:
+
+![Esquema Tinkercad](https://github.com/tpII/2020-PC2-AutoAluminio/blob/master/tinkercad/Tinkercad%20-%20AutoAuluminio.png)
+
 __*26/11/2020*__
 
 Para facilitar el refrescado de la información en la página y reducir la cantidad de código javascript se opto por utilizar el micro-framework VueJS.
