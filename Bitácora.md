@@ -293,3 +293,22 @@ El usuario deberá agregar el nombre del archivo antes de realizar la descarga.
 En la siguiente captura se observa la ventana 'Guardar como', la cual se visualiza luego de apretar el boton 'Exportar a Excel'.
 
 ![captura](https://cdn.discordapp.com/attachments/760249248955760644/784124779418091560/CapturaExcel.JPG)
+
+
+
+**Fecha: 5/12/2020**
+
+## Correcciones de la Interfaz web 
+
+Se agregaron dos botones. El primer botón llamado “Simulación” se agregó en el servidor de dirección http://127.0.0.1:5000/ que es donde se encuentra la documentación de la API. Al presionar el botón, se redirecciona al controlador del vehículo en el cliente con dirección http://127.0.0.1:5500/cliente/index.html. 
+El segundo botón llamado “Documentación” se agregó en el cliente y redirecciona a la documentación de la API. 
+
+![documentacion](https://cdn.discordapp.com/attachments/785994404892246039/785994565185830912/Boton_documentacion.png)
+
+![simulacion](https://cdn.discordapp.com/attachments/785994404892246039/785994578075451432/Boton_simulacion.png)
+
+Además, se realizó la corrección en la opción de exportar a Excel haciendo que el botón “Exportar a Excel” esté bloqueado hasta que se ingrese un nombre para el archivo.
+Por último, se agregaron los mensajes “El vehículo se encuentra quieto”, “El vehículo ha colisionado” y “El vehículo se encuentra en movimiento” en la sección que muestra el estado del vehículo para informar al usuario lo que va sucediendo con el vehículo mientras se utilizado. 
+
+![estados](https://cdn.discordapp.com/attachments/785994404892246039/785994575021342750/Estados_vehiculo.png)
+
